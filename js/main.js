@@ -78,7 +78,7 @@ function drawFold(x) {                                 // x: fold position at th
 
 // ---------- walking along the bottom ----------
 const state = { move: 'walk', dir: 1, act: null, hover: false, bounce: null };
-let s = null, pauseUntil = 0, nextStop = 14, resting = false, actStart = 0, clock = 0, scale = 1;
+let s = null, pauseUntil = 0, nextStop = 7, resting = false, actStart = 0, clock = 0, scale = 1;
 const ground = () => innerHeight - 8;                  // the feet stand in the grass
 const place = () => ({ x: s ?? innerWidth * 0.3, y: ground() });
 function put(q) {
@@ -200,9 +200,15 @@ function stepTurn(dt) {
   put({ x: gx, y: H });
   if (k === 1) {
     s = gx; state.dir = T.fwd ? 1 : -1; state.move = 'walk';
-    turn = null; show(T.to); nextStop = clock + 14;
+    turn = null; show(T.to); nextStop = clock + 7;
     if (wanted !== page) startTurn(wanted);
   }
+}
+const extras = ['jump', 'dance', 'love', 'toss', 'whirl', 'balloon'];   // these happen by themselves on the walk
+let lastExtra = '';
+function surprise() {
+  const l = extras.filter(k => k !== lastExtra);
+  return lastExtra = l[Math.floor(Math.random() * l.length)];
 }
 function stepWalk(dt) {
   scale = innerWidth < 760 ? 0.64 : 0.78;
@@ -214,7 +220,7 @@ function stepWalk(dt) {
   else {
     state.move = 'walk';
     s += state.dir * 74 * scale * dt;
-    if (clock > nextStop) { pauseUntil = clock + 3; nextStop = clock + 18 + Math.random() * 10; act(['toss', 'whirl', 'bobble', 'balloon'][Math.floor(Math.random() * 4)], ''); }
+    if (clock > nextStop) { pauseUntil = clock + 3; nextStop = clock + 10 + Math.random() * 8; act(surprise(), ''); }
   }
   put(place());
 }
