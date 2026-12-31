@@ -132,17 +132,14 @@ export async function createCharacter(canvas, size) {
   function pose(s, t, k) {                              // k: progress 0..1 of one-shot actions
     const p = { ...rest }, S = Math.sin, w = t * 9;
     p.bob = 0.012 * S(t * 2.4);
-    if (s.move === 'walk' || s.move === 'push' || s.move === 'pull') {
-      const g = s.move === 'walk' ? 0.62 : 0.8, f = s.move === 'walk' ? w : t * 12;
+    if (s.move === 'walk') {
+      const g = 0.62, f = w;
       p.yaw = s.dir * 1.02;
       p.ll = -g * S(f); p.lr = g * S(f);
       p.kl = 0.9 * Math.max(0, S(f + 2.2)); p.kr = 0.9 * Math.max(0, -S(f + 2.2));
       p.al = 0.55 * S(f); p.ar = -0.55 * S(f); p.bl = p.br = -0.7;
       p.bob = 0.045 * Math.abs(S(f)); p.tilt = 0.04 * S(f); p.look = -s.dir * 0.42;
-      if (s.move === 'push') Object.assign(p, { yaw: s.dir * 1.3, al: -1.5, ar: -1.42, bl: -0.12 + 0.1 * S(f), br: -0.12 - 0.1 * S(f), lean: 0.36, look: -s.dir * 0.25, nod: -0.2, smile: 0.8 });
-      if (s.move === 'pull') Object.assign(p, { yaw: s.dir * 1.3, al: 1.0, ar: 1.1, bl: -0.1, br: -0.1, lean: 0.3, look: -s.dir * 0.3, smile: 0.8 });
     }
-    if (s.move === 'air') Object.assign(p, { yaw: s.dir * 0.7, al: -2.4, ar: -2.4, ll: -0.7, lr: 0.5, kl: 1, kr: 0.9, smile: 1 });
     if (s.hover) { p.smile = 1; p.look = 0; if (s.move === 'idle') p.arz = 0.5; }
     if (s.act === 'wave') Object.assign(p, { yaw: 0, look: 0, ar: 0, arz: 2.55 + 0.35 * S(t * 13), br: -0.2, tilt: 0.1 * S(t * 5), smile: 1, happy: 1 });
     if (s.act === 'jump') {
