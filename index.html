@@ -1,539 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Haris Ghafoor - Computational Science Researcher</title>
-	<link rel="stylesheet" href="assets/css/modern.css">
-	<link rel="stylesheet" href="assets/css/dark-theme.css">
-	<link rel="stylesheet" href="assets/css/light-theme.css">
-	<!-- Animation Libraries -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-	<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-	<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-	<!-- Emergency preloader fix -->
-	<script>
-		window.addEventListener('DOMContentLoaded', function() {
-			// Force preloader to disappear after 5 seconds
-			setTimeout(function() {
-				var preloader = document.querySelector('.preloader');
-				if (preloader) {
-					preloader.style.opacity = '0';
-					setTimeout(function() {
-						preloader.style.display = 'none';
-					}, 500);
-				}
-			}, 5000);
-
-			// Check for saved theme preference and apply it
-			const currentTheme = localStorage.getItem('theme') || 'dark-theme';
-			document.body.classList.add(currentTheme);
-			
-			if (currentTheme === 'light-theme') {
-				document.getElementById('checkbox').checked = true;
-				document.querySelector('.theme-icon i').classList.replace('fa-moon', 'fa-sun');
-			}
-		});
-	</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haris Ghafoor</title>
+<meta name="description" content="Haris Ghafoor, graduate researcher in computational science and engineering at Yonsei University, working on ultrasound and medical imaging.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body class="dark-theme">
-	<!-- Preloader -->
-	<div class="preloader">
-		<div class="spinner">
-			<div class="double-bounce1"></div>
-			<div class="double-bounce2"></div>
-		</div>
-	</div>
+<body>
+<header>
+  <nav aria-label="Pages">
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-	<!-- Particles Background -->
-	<div id="particles-js"></div>
-	
-	<!-- Rain Container -->
-	<div class="rain-container"></div>
+<main>
+<section class="sheet" id="p-about" aria-label="About"><div class="in">
+  <div class="bio">
+    <div>
+      <h1>Haris Ghafoor</h1>
+      <p class="sub">Integrated M.S./Ph.D. student, Computational Science and Engineering, Yonsei University</p>
+      <p>Hi! I am a graduate student in the <a href="https://sites.google.com/view/yoonlabyonsei/">Computational Methods in Medical Engineering Lab</a>, working with Prof. Kyungho Yoon. I am interested in medical imaging, mostly ultrasound.</p>
+      <p>I have worked on ultrasound segmentation and simulation, focused ultrasound for the brain, and vision-language models that help read liver scans.</p>
+      <p class="social"><a href="mailto:ghafoorharis@yonsei.ac.kr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a><a href="https://scholar.google.com/citations?user=XPU6yOgAAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a><a href="https://github.com/ghafoorharis"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://linkedin.com/in/harisghafoor"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></p>
+    </div>
+    <img src="img/haris.webp" width="660" height="825" alt="Haris Ghafoor smiling in a white T-shirt by the sea, with a green hill behind">
+  </div>
+  <h2>News</h2>
+  <dl class="rows">
+    <div><dt>Nov 2026</dt><dd><a href="https://arxiv.org/abs/2611.02581">SMILE</a> is on arXiv and accepted at WACV 2027.</dd></div>
+    <div><dt>Sep 2026</dt><dd><a href="https://arxiv.org/abs/2608.01839">tFUSOperator</a> was accepted at the Digital Twin for Healthcare workshop, MICCAI 2026.</dd></div>
+    <div><dt>Feb 2026</dt><dd>We released a <a href="https://doi.org/10.5281/zenodo.18449815">simulated ultrasound dataset</a> on Zenodo.</dd></div>
+    <div><dt>Apr 2025</dt><dd><a href="https://doi.org/10.1016/j.iot.2025.101598">GDSSA-Net</a> was published in Internet of Things.</dd></div>
+  </dl>
+</div></section>
 
-	<!-- Navigation -->
-	<nav class="navbar">
-		<div class="container">
-			<a href="#" class="logo">Haris Ghafoor</a>
-			<ul class="nav-links">
-				<li><a href="#hero" class="active">Home</a></li>
-				<li><a href="#about">About</a></li>
-				<li><a href="#experience">Experience</a></li>
-				<li><a href="#research">Research</a></li>
-				<li><a href="#publications">Publications</a></li>
-				<li><a href="#contact">Contact</a></li>
-			</ul>
-			<div class="theme-switch-wrapper">
-				<label class="theme-switch" for="checkbox">
-					<input type="checkbox" id="checkbox" />
-					<div class="slider round"></div>
-				</label>
-				<span class="theme-icon"><i class="fas fa-moon"></i></span>
-			</div>
-			<div class="menu-icon">
-				<div class="bar"></div>
-				<div class="bar"></div>
-				<div class="bar"></div>
-			</div>
-		</div>
-	</nav>
+<section class="sheet" id="p-publications" aria-label="Publications"><div class="in">
+  <h1>Publications</h1>
+  <p class="sub"><span class="first">Underlined</span> titles are first-author papers. † marks equal contribution.</p>
 
-	<!-- Hero Section with fixed background image -->
-	<section id="hero" class="hero-section" style="background-image: url('images/campus_pic.jpg'); background-size: cover; background-position: center; position: relative;">
-		<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);"></div>
-		<div class="container">
-			<div class="hero-content" style="background-color: rgba(0,0,0,0.5); padding: 2rem; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
-				<div class="university-logo" data-aos="fade-up">
-					<img src="images/YonseiUniversityEmblem_svg.png" alt="Yonsei University" style="max-height: 80px; width: auto;">
-				</div>
-				<h1 class="text-glitch" data-aos="fade-up" style="margin-bottom: 1rem; color: #ffffff;">Haris Ghafoor</h1>
-				<div class="text-scramble-container" data-aos="fade-up" data-aos-delay="100">
-					<span class="text-scramble" style="color: #ffffff;"></span>
-				</div>
-				<p data-aos="fade-up" data-aos-delay="200" style="color: #ffffff; margin-bottom: 1.5rem;"> Masters in Computational Science and Engineering at Yonsei University, Korea</p>
-				<div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
-					<a href="#research" class="btn btn-primary shiny-btn">My Research</a>
-					<a href="#contact" class="btn btn-outline electric-border">Contact Me</a>
-				</div>
-			</div>
-		</div>
-		<div class="scroll-down" data-aos="fade-up" data-aos-delay="400">
-			<span class="mouse">
-				<span class="wheel"></span>
-			</span>
-			<div class="arrows">
-				<span class="arrow-down"></span>
-				<span class="arrow-down"></span>
-			</div>
-		</div>
-	</section>
+  <article>
+    <img src="img/smile.webp" width="900" height="374" alt="SMILE method: LoRA-tuned specialist agents feed a judge model">
+    <div>
+      <h2><a class="first" href="https://arxiv.org/abs/2611.02581">SMILE: A Structured Multi-Agent Clinical Reasoning for Liver Ultrasound Understanding</a></h2>
+      <p class="who"><b>Haris Ghafoor†</b>, Minjee Seo†, Seonaeng Cho, Keungmo Yang, Jaejun Lee, Kyungho Yoon</p>
+      <p class="venue">WACV 2027 (h5-index 109)</p>
+      <p>Three specialist agents read a liver ultrasound study, and a judge model merges their findings by consensus.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2611.02581">arXiv</a><a href="https://arxiv.org/pdf/2611.02581">PDF</a><a href="https://github.com/CMME-Lab/SMILE">Code</a><a href="https://drive.google.com/drive/folders/1g_ehYIhRkRcgtaOVuIunA2PyCdOr6jJp">Data</a><a href="https://drive.google.com/drive/folders/12LpN1XdVRb_BUdjzGD-AZFr-3eQormW-">Models</a></p>
+      <details><summary>BibTeX</summary><pre>@article{ghafoor2026smile,
+  title   = {SMILE: A Structured Multi-Agent Clinical Reasoning
+             for Liver Ultrasound Understanding},
+  author  = {Ghafoor, Haris and Seo, Minjee and Cho, Seonaeng and
+             Yang, Keungmo and Lee, Jaejun and Yoon, Kyungho},
+  journal = {arXiv preprint arXiv:2611.02581},
+  year    = {2026}
+}</pre></details>
+    </div>
+  </article>
 
-	<!-- About Section -->
-	<section id="about" class="about-section">
-		<div class="container">
-			<div class="section-title" data-aos="fade-up">
-				<h2 class="animated-underline">About Me</h2>
-			</div>
-			<div class="about-content">
-				<div class="about-img gradient-border" data-aos="fade-right">
-					<!-- Use a placeholder image until you can add your own -->
-					<img src="images/profile_pic_updated.jpeg" alt="Haris Ghafoor">
-					<!-- For production: <img src="images/profile_pic_updated.jpeg" alt="Haris Ghafoor"> -->
-				</div>
-				<div class="about-text" data-aos="fade-left">
-					<h3>Computational Science Researcher</h3>
-					<p>I am a <span class="neon-text">Computational Science and Engineering</span> researcher focused on inverse learning problem modeling, ultrasound synthesis methods, and computational methods for medical imaging.</p>
-					<p>With a background in Electrical Engineering and expertise in Digital Signal Processing and Machine Learning, I bring a multidisciplinary approach to solving complex computational problems in medical imaging and diagnostics.</p>
-					<div class="skills">
-						<div class="skill-tag">Machine Learning</div>
-						<div class="skill-tag">Medical Imaging</div>
-						<div class="skill-tag">Signal Processing</div>
-						<div class="skill-tag">Computational Methods</div>
-						<div class="skill-tag">Inverse Problems</div>
-					</div>
-				</div>
-			</div>
-			<!-- Floating shapes for visual interest -->
-			<div class="floating-shapes">
-				<div class="shape shape-1" data-aos="zoom-in" data-aos-delay="200"></div>
-				<div class="shape shape-2" data-aos="zoom-in" data-aos-delay="300"></div>
-				<div class="shape shape-3" data-aos="zoom-in" data-aos-delay="400"></div>
-			</div>
-		</div>
-	</section>
+  <article>
+    <img src="img/tfusoperator.webp" width="900" height="409" alt="tFUSOperator architecture: encoder, latent processor, decoder and conditioning module">
+    <div>
+      <h2><a href="https://arxiv.org/abs/2608.01839">tFUSOperator: Operator Learning for Transcranial Focused Ultrasound Digital Twins</a></h2>
+      <p class="who">Minjee Seo, <b>Haris Ghafoor</b>, Minju Seol, Seonaeng Cho, Kyungho Yoon</p>
+      <p class="venue">Digital Twin for Healthcare workshop, MICCAI 2026</p>
+      <p>A neural operator predicts the pressure field inside the skull from the free field, the skull scan and the transducer settings.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2608.01839">arXiv</a><a href="https://arxiv.org/pdf/2608.01839">PDF</a><a href="https://github.com/CMME-Lab/tFUSOperator">Code</a><a href="https://drive.google.com/drive/folders/1seuVuacGfyq_Wdr-kNaoCAAWYJUo2gQ8">Weights</a><a href="https://digitaltwinforhealthcare.com/workshops/2026">Workshop</a></p>
+      <details><summary>BibTeX</summary><pre>@article{seo2026tfusoperator,
+  title   = {tFUSOperator: Operator Learning for Transcranial
+             Focused Ultrasound Digital Twins},
+  author  = {Seo, Minjee and Ghafoor, Haris and Seol, Minju and
+             Cho, Seonaeng and Yoon, Kyungho},
+  journal = {arXiv preprint arXiv:2608.01839},
+  year    = {2026}
+}</pre></details>
+    </div>
+  </article>
 
-	<!-- Add Work Experience section after About -->
-	<!-- Work Experience Section -->
-	<section id="experience" class="experience-section">
-		<div class="container">
-			<div class="section-title" data-aos="fade-up">
-				<h2 class="animated-underline">Work Experience</h2>
-			</div>
-			<div class="timeline">
-				<!-- CMME Lab -->
-				<div class="timeline-item" data-aos="fade-up">
-					<div class="timeline-dot"></div>
-					<div class="timeline-content">
-						<div class="timeline-header">
-							<div class="timeline-title">
-								<h3>Graduate Researcher</h3>
-								<p class="company"><a href="https://sites.google.com/view/yoonlabyonsei/" target="_blank">Computational Methods in Medical Engineering Lab (CMME)</a></p>
-							</div>
-							<div class="timeline-info">
-								<span class="timeline-date">Oct 2024 - Present</span>
-								<span class="timeline-location">Yonsei University, Seoul, South Korea</span>
-							</div>
-						</div>
-						<p>Working on developing advanced medical image processing methods for segmentation and enhancement using AI-inspired computational approaches.</p>
-					</div>
-				</div>
-				
-				<!-- eMoldino -->
-				<div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
-					<div class="timeline-dot"></div>
-					<div class="timeline-content">
-						<div class="timeline-header">
-							<div class="timeline-title">
-								<h3>AI/ML Data Scientist</h3>
-								<p class="company"><a href="https://emoldino.com/" target="_blank">eMoldino</a></p>
-							</div>
-							<div class="timeline-info">
-								<span class="timeline-date">Nov 2023 - Oct 2024</span>
-								<span class="timeline-location">Seoul, South Korea</span>
-							</div>
-						</div>
-						<p>Led a 5-member team to develop AI-powered tooling monitoring solutions for supply chain optimization. Developed AI models for anomaly detection in production cycles using statistical rules, deep contrastive learning, and autoencoders for robust & accurate quality detection.</p>
-					</div>
-				</div>
-				
-				 <!-- Deep Chain Solutions -->
-				<div class="timeline-item" data-aos="fade-up" data-aos-delay="150">
-					<div class="timeline-dot"></div>
-					<div class="timeline-content">
-						<div class="timeline-header">
-							<div class="timeline-title">
-								<h3>AI Researcher</h3>
-								<p class="company"><a href="https://www.deepchain.pk/" target="_blank">Deep Chain Solutions</a></p>
-							</div>
-							<div class="timeline-info">
-								<span class="timeline-date">Mar 2022 - Nov 2023</span>
-								<span class="timeline-location">Remote, Seoul, South Korea</span>
-							</div>
-						</div>
-						<p>Developed global forecasting models for time series, using multitasking techniques for robust performance. Utilized pattern recognition and classification methods to identify production phases in tool-making machine data.</p>
-					</div>
-				</div>
-				
-				<!-- <!-- Upwork Freelancer -->
-				<div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
-					<div class="timeline-dot"></div>
-					<div class="timeline-content">
-						<div class="timeline-header">
-							<div class="timeline-title">
-								<h3>AI/ML Engineer</h3>
-								<p class="company"><a href="https://www.upwork.com/freelancers/harisghafoor" target="_blank">Upwork</a></p>
-							</div>
-							<div class="timeline-info">
-								<span class="timeline-date">Mar 2018 - Oct 2024</span>
-								<span class="timeline-location">Remote</span>
-							</div>
-						</div>
-						<p>Providing freelance consulting services in machine learning and AI development. Specialized in time series forecasting, computer vision, and deep learning solutions for various clients globally.</p>
-					</div>
-				</div> -->
-				
-			</div>
-		</div>
-	</section>
+  <article>
+    <img src="img/phyusnet.webp" width="900" height="332" alt="PhyUS-Net training pipeline from simulated B-mode images to zero-shot inference on real scans">
+    <div>
+      <h2><a class="first" href="https://github.com/CMME-Lab/PhyUSNet">Towards Generalizable Ultrasound Segmentation via Physics-Guided Supervision</a></h2>
+      <p class="who"><b>Haris Ghafoor</b>, Minwoo Shin, Kyungho Yoon</p>
+      <p class="venue">Under review at IEEE Transactions on Image Processing (TIP, impact factor 15.3)</p>
+      <p>Simulated ultrasound from the acoustic wave equation trains a segmentation model that carries over to real clinical scans.</p>
+      <p class="links"><a href="https://github.com/CMME-Lab/PhyUSNet">Code</a><a href="https://doi.org/10.5281/zenodo.18449815">Dataset</a><a href="https://drive.google.com/file/d/14wmRiLn_evXww8nwXVM0w6WA1NeoMAmK/view">Poster</a></p>
+    </div>
+  </article>
 
-	<!-- Research Section -->
-	<section id="research" class="research-section">
-		<div class="container">
-			<div class="section-title" data-aos="fade-up">
-				<h2 class="animated-underline">Research Focus</h2>
-			</div>
-			
-			<!-- Add typing text animation for research intro -->
-			<div class="research-intro" data-aos="fade-up" data-aos-delay="100">
-				<p class="typing-text">Exploring computational methods for medical imaging and ultrasound synthesis.</p>
-			</div>
-			
-			<div class="research-grid">
-				<div class="research-card" data-aos="flip-left" data-aos-delay="100">
-					<div class="card-inner">
-						<div class="card-front">
-							<h3>Inverse Learning Problems</h3>
-							<p>Developing mathematical models to solve inverse problems in medical imaging.</p>
-						</div>
-						<div class="card-back">
-							<h3>Key Focus Areas</h3>
-							<ul>
-								<li>Regularization techniques</li>
-								<li>Uncertainty quantification</li>
-								<li>Bayesian approaches</li>
-								<li>Deep learning integration</li>
-					</ul>
-						</div>
-					</div>
-				</div>
-				<div class="research-card" data-aos="flip-left" data-aos-delay="200">
-					<div class="card-inner">
-						<div class="card-front">
-							<h3>Ultrasound Synthesis</h3>
-							<p>Creating novel methods for ultrasound image synthesis and enhancement.</p>
-						</div>
-						<div class="card-back">
-							<h3>Key Focus Areas</h3>
-							<ul>
-								<li>Generative models</li>
-								<li>Image-to-image translation</li>
-								<li>Speckle noise reduction</li>
-								<li>Resolution enhancement</li>
-					</ul>
-						</div>
-					</div>
-				</div>
-				<div class="research-card" data-aos="flip-left" data-aos-delay="300">
-					<div class="card-inner">
-						<div class="card-front">
-							<h3>Computational Methods</h3>
-							<p>Advancing algorithmic approaches for medical image analysis.</p>
-						</div>
-						<div class="card-back">
-							<h3>Key Focus Areas</h3>
-							<ul>
-								<li>Fast iterative methods</li>
-								<li>Sparse reconstruction</li>
-								<li>GPU-accelerated computing</li>
-								<li>Real-time processing</li>
-					</ul>
-						</div>
-					</div>
-				</div>
-			</div>
+  <article>
+    <img src="img/gdssanet.webp" width="900" height="523" alt="Thyroid nodule outlines from GDSSA-Net compared with attention U-Net variants">
+    <div>
+      <h2><a href="https://doi.org/10.1016/j.iot.2025.101598">GDSSA-Net: A gradually deeply supervised self-ensemble attention network for IoMT-integrated thyroid nodule segmentation</a></h2>
+      <p class="who">Muhammad Umar Farooq, <b>Haris Ghafoor</b>, Azka Rehman, Muhammad Usman, Dong-Kyu Chae</p>
+      <p class="venue">Internet of Things, vol. 31, 101598, 2025 (impact factor 7.1)</p>
+      <p>Attention gates and gradual deep supervision outline thyroid nodules, with Dice scores of 79.85% on DDTI and 84.27% on TN3K.</p>
+      <p class="links"><a href="https://www.sciencedirect.com/science/article/pii/S2542660525001118">Paper</a><a href="https://github.com/harisghafoor/GDSSA-Net">Code</a><a href="https://drive.google.com/drive/folders/1BsYMs5CzG0CKHDCOHrYF7HKHpfA5newQ">Weights</a></p>
+      <details><summary>BibTeX</summary><pre>@article{farooq2025gdssanet,
+  title   = {GDSSA-Net: A gradually deeply supervised self-ensemble
+             attention network for IoMT-integrated thyroid nodule
+             segmentation},
+  author  = {Farooq, Muhammad Umar and Ghafoor, Haris and Rehman, Azka
+             and Usman, Muhammad and Chae, Dong-Kyu},
+  journal = {Internet of Things},
+  volume  = {31},
+  pages   = {101598},
+  year    = {2025},
+  doi     = {10.1016/j.iot.2025.101598}
+}</pre></details>
+    </div>
+  </article>
+</div></section>
 
-			<!-- Featured Projects Section -->
-			<div class="section-title" data-aos="fade-up" style="margin-top: 60px;">
-				<h2 class="animated-underline">Featured Projects</h2>
-			</div>
-			
-			<div class="projects-grid">
-				<!-- PhyUSFormer Project -->
-				<div class="project-card" data-aos="fade-up" data-aos-delay="100">
-					<div class="project-header">
-						<h3>PhyUSFormer</h3>
-						<div class="project-links">
-							<a href="https://github.com/ghafoorharis/PhyUSFormer" target="_blank"><i class="fab fa-github"></i></a>
-							<a href="https://drive.google.com/file/d/14wmRiLn_evXww8nwXVM0w6WA1NeoMAmK/view" target="_blank"><i class="fas fa-file-alt"></i></a>
-						</div>
-					</div>
-					<p>Physics-Guided Ultrasound Segmentation Transformer that leverages a physics-guided simulation pipeline to generate synthetic datasets for foundation model pretraining.</p>
-					<div class="project-tech">
-						<span>Deep Learning</span>
-						<span>Physics-Based Modeling</span>
-						<span>Medical Imaging</span>
-					</div>
-					<div class="project-achievements">
-						<div class="achievement"><i class="fas fa-trophy"></i> 90.57% Dice on BUSI</div>
-						<div class="achievement"><i class="fas fa-trophy"></i> 89.82% Dice on UDIAT</div>
-					</div>
-				</div>
-				
-				<!-- GDSSA-Net Project -->
-				<div class="project-card" data-aos="fade-up" data-aos-delay="200">
-					<div class="project-header">
-						<h3>GDSSA-Net</h3>
-						<div class="project-links">
-							<a href="https://github.com/harisghafoor/GDSSA-Net" target="_blank"><i class="fab fa-github"></i></a>
-							<a href="https://www.sciencedirect.com/science/article/pii/S2542660525001118?dgcid=coauthor" target="_blank"><i class="fas fa-file-alt"></i></a>
-						</div>
-					</div>
-					<p>A gradually deeply supervised self-ensemble attention network for IoMT-integrated thyroid nodule segmentation in ultrasound images.</p>
-					<div class="project-tech">
-						<span>IoMT</span>
-						<span>Deep Supervision</span>
-						<span>Self-Ensemble</span>
-					</div>
-					<div class="project-achievements">
-						<div class="achievement"><i class="fas fa-trophy"></i> 79.85% Dice on DDTI</div>
-						<div class="achievement"><i class="fas fa-trophy"></i> 84.27% Dice on TN3K</div>
-					</div>
-				</div>
-				
-				<!-- UltraTransformer Project (replacing with LSTM-NBEATS) -->
-				<div class="project-card" data-aos="fade-up" data-aos-delay="300">
-					<div class="project-header">
-						<h3>Electricity Demand Forecasting with LSTM-NBEATS</h3>
-						<div class="project-links">
-							<a href="https://github.com/harisghafoor/LSTM-Encoded-Residual-Blocks-for-Interpretable-Time-Series-Forecasting" target="_blank"><i class="fab fa-github"></i></a>
-						</div>
-					</div>
-					<p>Development of a Network of Stacked Blocks of MLP in which each block is encoded by Recurrent Layer i.e. LSTM in order to accurately capture the different kinds of trends & seasonality in Time Series.</p>
-					<div class="project-tech">
-						<span>LSTM</span>
-						<span>Time Series Forecasting</span>
-						<span>Deep Learning</span>
-					</div>
-					<div class="project-achievements">
-						<div class="achievement"><i class="fas fa-trophy"></i> Enhanced pattern recognition</div>
-						<div class="achievement"><i class="fas fa-trophy"></i> Improved forecasting accuracy</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+<section class="sheet" id="p-projects" aria-label="Projects"><div class="in">
+  <h1>Projects</h1>
+  <dl class="rows">
+    <div><dt>Ongoing</dt><dd><h2>Physics Grounded Generative Models for Medical Imaging</h2></dd></div>
+    <div><dt>Ongoing</dt><dd><h2>Latent Space World Modeling</h2></dd></div>
+    <div><dt>2022</dt><dd><h2><a href="https://github.com/harisghafoor/LSTM-Encoded-Residual-Blocks-for-Interpretable-Time-Series-Forecasting">LSTM-encoded N-BEATS</a></h2>Electricity demand forecasting with recurrent encoders inside N-BEATS blocks.</dd></div>
+    <div><dt>2021–22</dt><dd><h2><a href="https://github.com/harisghafoor/Decentralized-Machine-Learning-">Decentralized machine learning</a></h2>On-device and federated training, with blockchain for sharing model weights.</dd></div>
+    <div><dt>2021</dt><dd><h2>Classical and deep forecasting models</h2>A comparison of ARIMA, regression, RNN, N-BEATS and transformer forecasters.</dd></div>
+    <div><dt>2021</dt><dd><h2>Driver behaviour assessment</h2>A Bayesian driver report card that estimates accident probability.</dd></div>
+    <div><dt>2020</dt><dd><h2><a href="https://github.com/harisghafoor/Customer_Churn">Customer churn prediction</a></h2>Churn and retention models for a telecom company.</dd></div>
+    <div><dt>2020</dt><dd><h2>Piano note extraction</h2>Fourier analysis that recovers the notes in a piano recording.</dd></div>
+  </dl>
+</div></section>
 
-	<!-- Publications Section -->
-	<section id="publications" class="publications-section">
-		<div class="container">
-			<div class="section-title" data-aos="fade-up">
-				<h2 class="animated-underline">Publications</h2>
-			</div>
-			<div class="publication-list">
-				<!-- # From here -->
-				<div class="publication-item" data-aos="fade-up" data-aos-delay="200">
-					<div class="publication-year">2026</div>
-					<div class="publication-content">
-						<h3 class="publication-title">SMILE: A Structured Multi-Agent Clinical Reasoning for Liver Ultrasound Understanding</h3>
-						<p class="publication-authors">Haris Ghafoor*, Minjee Seo*, Seonaeng Cho, Keungmo Yang, Jaejun Lee, Kyungho Yoon.</p>
-						<p class="publication-venue"> (Under Review) (* Equal Contribution)</p>
-						<div class="publication-links">
-							<a href="https://github.com/ghafoorharis/Vision-Language-Model-for-Classification-of-Liver-Fibrosis-Grades" class="publication-link" target="_blank">GitHub</a>
-							<!-- <a href="https://drive.google.com/file/d/14wmRiLn_evXww8nwXVM0w6WA1NeoMAmK/view" class="publication-link" target="_blank">Poster</a>
-							<a href="https://zenodo.org/records/18449815" class="publication-link" target="_blank">Dataset</a> -->
-						</div>
-						<p class="publication-abstract"> We propose SMILE, a Structured Multi-agent clInicaL rEasoning framework that uses multiple complementary specialist agents to interpret ultrasound images and consolidates their outputs through a judge-guided consensus mechanism.</p>
-					</div>
-				</div>
-				<!-- # to here -->
-				<div class="publication-item" data-aos="fade-up" data-aos-delay="200">
-					<div class="publication-year">2026</div>
-					<div class="publication-content">
-						<h3 class="publication-title">Towards Generalizable Ultrasound Segmentation via Physics Guided Supervision</h3>
-						<p class="publication-authors">Haris Ghafoor, Minwoo Shin, Kyungho Yoon.</p>
-						<p class="publication-venue"> **** (Under Review)</p>
-						<div class="publication-links">
-							<a href="https://github.com/CMME-Lab/PhyUSNet" class="publication-link" target="_blank">GitHub</a>
-							<a href="https://drive.google.com/file/d/14wmRiLn_evXww8nwXVM0w6WA1NeoMAmK/view" class="publication-link" target="_blank">Poster</a>
-							<a href="https://zenodo.org/records/18449815" class="publication-link" target="_blank">Dataset</a>
-						</div>
-						<p class="publication-abstract">A framework that leverages the physics of wave propagation in tissue to supervise the training of a deep learning model for robust ultrasound segmentation. Evaluations on public ultrasound datasets achieved significant improvements, with Dice scores upto 90.57%.</p>
-					</div>
-				</div>
-				<div class="publication-item" data-aos="fade-up" data-aos-delay="100">
-					<div class="publication-year">2025</div>
-					<div class="publication-content">
-						<h3 class="publication-title">GDSSA-Net: A gradually deeply supervised self-ensemble attention network for IoMT-integrated thyroid nodule segmentation</h3>
-						<p class="publication-authors">Muhammad Umar Farooq, Haris Ghafoor, Azka Rehman, Muhammad Usman, Dong-Kyu Chae</p>
-						<p class="publication-venue">Internet of Things</p>
-						<div class="publication-links">
-							<a href="https://github.com/harisghafoor/GDSSA-Net" class="publication-link" target="_blank">GitHub</a>
-							<a href="https://www.sciencedirect.com/science/article/pii/S2542660525001118?dgcid=coauthor" class="publication-link" target="_blank">Paper</a>
-						</div>
-						<p class="publication-abstract">The integration of deep learning techniques in the Internet of Medical Things (IoMT) has significantly advanced the early detection of life-threatening diseases such as thyroid cancer. Our model achieves a Dice coefficient of 79.85% and 84.27% on DDTI and TN3K datasets, respectively.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="floating-bubbles">
-			<!-- Generate 20 bubbles dynamically with JS -->
-		</div>
-			</section>
+<section class="sheet" id="p-experience" aria-label="Experience"><div class="in">
+  <h1>Experience</h1>
+  <dl class="rows">
+    <div><dt>2024 – now</dt><dd><h2>Graduate researcher, <a href="https://sites.google.com/view/yoonlabyonsei/">CMME Lab</a>, Yonsei University</h2>Ultrasound segmentation, simulation and clinical reasoning. Seoul, South Korea.</dd></div>
+    <div><dt>2023 – 2024</dt><dd><h2>AI/ML data scientist, <a href="https://emoldino.com/">eMoldino</a></h2>Led a team of five building tooling monitoring and anomaly detection for production cycles. Seoul, South Korea.</dd></div>
+    <div><dt>2022 – 2023</dt><dd><h2>AI researcher, <a href="https://www.deepchain.pk/">Deep Chain Solutions</a></h2>Global time series forecasting and production phase recognition from machine data. Remote.</dd></div>
+    <div><dt>2018 – 2024</dt><dd><h2>AI/ML engineer, Upwork</h2>Freelance forecasting, computer vision and deep learning projects. Remote.</dd></div>
+  </dl>
+  <h2 class="gap">Education</h2>
+  <dl class="rows">
+    <div><dt>2024 – now</dt><dd>Integrated M.S./Ph.D., Computational Science and Engineering, Yonsei University</dd></div>
+    <div><dt>Bachelor's</dt><dd>Electrical Engineering, NUST CEME, Islamabad</dd></div>
+  </dl>
+</div></section>
 
-	<!-- Contact Section -->
-	<section id="contact" class="contact-section">
-		<div class="container">
-			<div class="section-title" data-aos="fade-up">
-				<h2 class="animated-underline">Contact Me</h2>
-			</div>
-			<div class="contact-content">
-				<div class="contact-info" data-aos="fade-right">
-					<div class="contact-item">
-						<i class="fas fa-envelope"></i>
-						<div>
-					<h3>Email</h3>
-							<p>ghafoorharis@yonsei.ac.kr</p>
-						</div>
-					</div>
-					<div class="contact-item">
-						<i class="fas fa-map-marker-alt"></i>
-						<div>
-							<h3>Location</h3>
-							<p>Yonsei University, Seoul, South Korea</p>
-						</div>
-					</div>
-					<div style="margin-top: 20px; margin-bottom: 20px;">
-						<h3>Connect With Me</h3>
-						<div class="project-links" style="display: flex; margin-top: 10px; font-size: 24px;">
-							<a href="https://github.com/harisghafoor" target="_blank" style="margin-right: 20px; color: #6c5ce7;"><i class="fab fa-github"></i></a>
-							<a href="https://linkedin.com/in/harisghafoor" target="_blank" style="margin-right: 20px; color: #6c5ce7;"><i class="fab fa-linkedin"></i></a>
-							<a href="https://scholar.google.com/citations?user=XPU6yOgAAAAJ&hl=en&oi=sra" target="_blank" style="margin-right: 20px; color: #6c5ce7;"><i class="fas fa-graduation-cap"></i></a>
-							<a href="https://www.upwork.com/freelancers/harisghafoor" target="_blank" style="margin-right: 20px; color: #6c5ce7;"><i class="fab fa-upwork"></i></a>
-						</div>
-					</div>
-				</div>
-				<div class="contact-form" data-aos="fade-left">
-					<!-- DIRECT SOCIAL LINKS DIRECTLY IN FORM SECTION -->
-					<div style="text-align: center; margin-bottom: 30px;">
-						<h3 style="margin-bottom: 15px;">Social Profiles</h3>
-						<div>
-							<a href="https://github.com/harisghafoor" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block; margin: 0 15px; font-size: 28px; color: #6c5ce7;">
-								<i class="fab fa-github"></i>
-							</a>
-							<a href="https://linkedin.com/in/harisghafoor" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block; margin: 0 15px; font-size: 28px; color: #6c5ce7;">
-								<i class="fab fa-linkedin"></i>
-							</a>
-							<a href="https://scholar.google.com/citations?user=XPU6yOgAAAAJ&hl=en&oi=sra" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block; margin: 0 15px; font-size: 28px; color: #6c5ce7;">
-								<i class="fas fa-graduation-cap"></i>
-							</a>
-							<a href="https://www.upwork.com/freelancers/harisghafoor" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block; margin: 0 15px; font-size: 28px; color: #6c5ce7;">
-								<i class="fab fa-upwork"></i>
-							</a>
-						</div>
-					</div>
-					<!-- END DIRECT SOCIAL LINKS -->
-					
-					<form id="contactForm">
-						<div class="form-group">
-							<input type="text" id="name" class="form-control" required>
-							<label for="name">Your Name</label>
-						</div>
-						<div class="form-group">
-							<input type="email" id="email" class="form-control" required>
-							<label for="email">Your Email</label>
-						</div>
-						<div class="form-group">
-							<input type="text" id="subject" class="form-control" required>
-							<label for="subject">Subject</label>
-						</div>
-						<div class="form-group">
-							<textarea id="message" class="form-control" required></textarea>
-							<label for="message">Your Message</label>
-						</div>
-						<button type="submit" class="btn btn-primary shiny-btn">Send Message</button>
-					</form>
-				</div>
-			</div>
-		</div>
-		<div class="wave-container">
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-				<path fill="#4361ee" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,128C672,128,768,160,864,176C960,192,1056,192,1152,170.7C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-			</svg>
-		</div>
-	</section>
+<section class="sheet" id="p-contact" aria-label="Contact"><div class="in">
+  <h1>Say hello</h1>
+  <p class="big"><a href="mailto:ghafoorharis@yonsei.ac.kr">ghafoorharis@yonsei.ac.kr</a></p>
+  <p>Yonsei University, Seoul, South Korea</p>
+  <p class="social"><a href="mailto:ghafoorharis@yonsei.ac.kr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a><a href="https://scholar.google.com/citations?user=XPU6yOgAAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a><a href="https://github.com/ghafoorharis"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="https://linkedin.com/in/harisghafoor"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></p>
+  <h2 class="gap">Try this</h2>
+  <p class="acts"><button id="do-score" data-act="score">Score a goal</button><button id="do-wave" data-act="wave">Wave</button><button id="do-jump" data-act="jump">Jump</button><button id="do-dance" data-act="dance">Dance</button><button id="do-love" data-act="love">Send love</button><button id="do-toss" data-act="toss">Toss head</button><button id="do-whirl" data-act="whirl">Spin head</button><button id="do-balloon" data-act="balloon">Big head</button><button id="do-bobble" data-act="bobble">Bobblehead</button></p>
+</div></section>
+</main>
 
-	<!-- Back to top button -->
-	<div class="back-to-top">
-		<i class="fas fa-arrow-up"></i>
-	</div>
+<svg id="fold" aria-hidden="true"><defs><symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 4h17A2.5 2.5 0 0 1 23 6.5v.4l-11 6.6L1 6.900v-.4A2.500 2.500 0 0 1 3.500 4ZM1 9.200v8.300A2.500 2.500 0 0 0 3.500 20h17a2.500 2.500 0 0 0 2.500-2.500V9.200l-11 6.600z"/></symbol>
+  <linearGradient id="g-back" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c4c1bc"/><stop offset=".05" stop-color="#efedea"/><stop offset=".12" stop-color="#fff"/><stop offset=".3" stop-color="#f3f1ee"/><stop offset="1" stop-color="#faf9f7"/></linearGradient>
+  <linearGradient id="g-cast" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2b2520" stop-opacity=".3"/><stop offset="1" stop-color="#2b2520" stop-opacity="0"/></linearGradient>
+</defs><polygon id="cast" fill="url(#g-cast)"/><polygon id="back" fill="url(#g-back)" stroke="#d9d5cf"/></svg>
 
-	<!-- Scripts -->
-	<script src="assets/js/modern.js"></script>
-	
-	<!-- Immediate preloader fix -->
-	<script>
-		// Force preloader to disappear immediately
-		(function() {
-			var preloader = document.querySelector('.preloader');
-			if (preloader) {
-				preloader.style.opacity = '0';
-				setTimeout(function() {
-					preloader.style.display = 'none';
-				}, 500);
-			}
-			
-			// Initialize effects if they haven't been
-			if (typeof initAllEffects === 'function') {
-				setTimeout(function() {
-					initAllEffects();
-				}, 1000);
-			}
-		})();
-	</script>
+<div class="grass" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="p-net" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H8M0 0V8" stroke="#aaa49b" stroke-width="1.1" fill="none"/></pattern></defs></svg>
+<svg class="goal" id="goal-left" viewBox="0 0 100 124" aria-hidden="true"><g class="net"><path fill="url(#p-net)" stroke="#aaa49b" d="M6 6 46 6 82 104 6 104Z" opacity=".55"/><path fill="url(#p-net)" stroke="#aaa49b" d="M46 6 60 16 97 121 82 104Z"/><path fill="url(#p-net)" stroke="#aaa49b" d="M20 16 60 16 97 121 20 121Z"/></g><path class="post" d="M6 104V6L20 16V121"/></svg>
+<svg class="goal" id="goal-right" viewBox="0 0 100 124" aria-hidden="true"><g class="net"><path fill="url(#p-net)" stroke="#aaa49b" d="M6 6 46 6 82 104 6 104Z" opacity=".55"/><path fill="url(#p-net)" stroke="#aaa49b" d="M46 6 60 16 97 121 82 104Z"/><path fill="url(#p-net)" stroke="#aaa49b" d="M20 16 60 16 97 121 20 121Z"/></g><path class="post" d="M6 104V6L20 16V121"/></svg>
+<canvas id="ball" width="96" height="96" aria-hidden="true" hidden></canvas>
+<div id="guy" hidden><canvas width="300" height="300"></canvas><button id="poke" aria-label="Poke the 3D Haris character"></button><span id="say" role="status"></span></div>
+
+<div class="grass front" aria-hidden="true"></div>
+
+<footer>
+  <button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button>
+  <button id="rest" aria-pressed="false">Pause walking</button>
+  <button id="more" hidden><span>Scroll down</span> <i aria-hidden="true">↓</i></button>
+</footer>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
