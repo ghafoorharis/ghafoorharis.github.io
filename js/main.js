@@ -50,13 +50,19 @@ addEventListener('resize', hint); addEventListener('load', hint);
 // ---------- the fold ----------
 // The sheet folds along a slightly slanted line. Everything right of the line is
 // reflected across it, which is what the back of a turning page looks like.
-function startTurn(to) {
+// Next page: he heads the ball into the right goal. Previous page: into the left one.
+// The page turns from that side when the ball hits the net. Queued turns skip the shot.
+function startTurn(to, queued) {
   const fwd = to > page;
-  turn = { to, fwd, t: 0, stage: 'hop', from: place(), dur: clamp(innerWidth / 900, 1.05, 1.7) };
+  turn = { to, fwd, t: 0, stage: queued ? 'fold' : 'aim', dur: clamp(innerWidth / 900, 1.05, 1.7) };
   const under = sheets[fwd ? to : page], top = sheets[fwd ? page : to];
   turn.top = top;
   if (fwd) under.querySelector('.in').scrollTop = 0;
-  state.act = null; hush(); more.hidden = true;
+  more.hidden = true; wantShot = false;
+  if (!queued) {
+    hush(); state.dir = fwd ? 1 : -1; state.act = 'header'; actStart = clock - 0.2;
+    if (ball.mode === 'net') setBall('head', { ...onHead(0.5), phase: 0.5 });
+  }
   if (!fwd) { top.querySelector('.in').scrollTop = 0; drawFold(0); }
   under.classList.add('on'); top.classList.add('on', 'top');
 }
@@ -101,28 +107,27 @@ function lose() { if (ball.mode === 'head' || ball.mode === 'drop' || ball.mode 
 function stepBall(dt) {
   const H = ground(), r = small() ? 11 : 13, before = ball.x;
   ball.t += dt; state.bounce = null;
-  if (turn) { ball.mode = 'away'; }
-  else if (ball.mode === 'away') setBall('drop', { y: H - 6.2 * unit(), vy: 0 });
-  else if (ball.mode === 'drop') {                     // a new ball falls onto the head
+  if (ball.mode === 'drop') {                     // a new ball falls onto the head
     const q = onHead(0); ball.x = q.x; ball.vy += 900 * scale * dt; ball.y += ball.vy * dt;
     if (ball.y >= q.y) setBall('head', { phase: 0 });
   } else if (ball.mode === 'head') {
     ball.phase += dt / BEAT;
     if (ball.phase >= 1) {
       ball.phase %= 1;
-      if (state.act === 'header') { const q = onHead(0); setBall('shot', { x: q.x, y: q.y, fx: q.x, fy: q.y, dir: state.dir }); }
+      if (state.act === 'header' && !turn) { const q = onHead(0); setBall('shot', { x: q.x, y: q.y, fx: q.x, fy: q.y, dir: state.dir }); }
     }
     if (ball.mode === 'head') {
       const b = 4 * ball.phase * (1 - ball.phase), q = onHead(b); ball.x = q.x; ball.y = q.y; state.bounce = b; ball.roll += dt * 0.5;
       const falling = ball.phase > 0.5 && ball.phase < 0.62;
-      if (falling && !state.act && !state.hover && !calm.matches && (wantShot || (!resting && near()))) { wantShot = false; state.act = 'header'; actStart = clock; hush(); }
+      if (falling && !turn && !state.act && !state.hover && !calm.matches && (wantShot || (!resting && near()))) { wantShot = false; state.act = 'header'; actStart = clock; hush(); }
     }
   } else if (ball.mode === 'shot') {
-    const to = goalX(ball.dir), T = clamp(Math.abs(to - ball.fx) / 520, 0.36, 0.95), k = clamp(ball.t / T, 0, 1), end = H - (small() ? 34 : 52);
+    const to = goalX(ball.dir), T = turn ? clamp(Math.abs(to - ball.fx) / 1500, 0.3, 0.6) : clamp(Math.abs(to - ball.fx) / 520, 0.36, 0.95), k = clamp(ball.t / T, 0, 1), end = H - (small() ? 34 : 52);
     ball.x = ball.fx + (to - ball.fx) * k; ball.y = ball.fy + (end - ball.fy) * k - Math.sin(Math.PI * k) * (18 + 40 * T);
     if (k === 1) {
       const g = $(ball.dir > 0 ? '#goal-right' : '#goal-left'); g.classList.remove('hit'); g.getBoundingClientRect(); g.classList.add('hit');
       setBall('net', { vx: ball.dir * 60, vy: 0 }); goals++;
+      if (turn && turn.stage === 'shot') { turn.stage = 'fold'; turn.t = 0; }
       act(['jump', 'dance', 'cheer'][goals % 3], goals % 5 ? 'GOAL!' : `GOAL! That's ${goals}!`);
       state.dir = -ball.dir;
     }
@@ -137,7 +142,6 @@ function stepBall(dt) {
     if (k === 1) setBall('head', { phase: 0 });
   }
   ball.roll += (ball.x - before) / (2 * Math.PI * r);
-  ballEl.style.opacity = ball.mode === 'away' ? 0 : 1;
   ballEl.style.transform = `translate(${ball.x}px, ${ball.y}px)`;
   const g = ballEl.getContext('2d'), n = frames.length;
   g.clearRect(0, 0, 96, 96); g.drawImage(frames[((Math.floor(ball.roll * n) % n) + n) % n], 0, 0);
@@ -151,7 +155,7 @@ const tall = ['toss', 'balloon', 'jump'];             // tricks that need room a
 let hushTimer = 0, pokes = 0;
 function hush() { say.classList.remove('show'); }
 function act(kind, text) {                             // text '' means no speech bubble
-  if (turn || !hero) return;
+  if (!hero || (turn && turn.stage !== 'fold')) return;
   if (kind === 'score') { wantShot = true; state.act = null; hush(); return; }
   if (ball.mode !== 'net') lose();
   state.act = kind; actStart = clock;
@@ -180,28 +184,17 @@ $('#rest').onclick = e => {
 
 // ---------- every frame ----------
 function stepTurn(dt) {
-  const T = turn, W = innerWidth, H = ground();
-  const start = T.fwd ? W - 30 : 30;
+  const T = turn;
   T.t += dt;
-  if (T.stage === 'hop') {
-    const k = clamp(T.t / 0.55, 0, 1), e = ease(k);
-    state.dir = start > T.from.x ? 1 : -1; state.move = 'air';
-    put({ x: T.from.x + (start - T.from.x) * e, y: T.from.y + (H - T.from.y) * e - Math.sin(Math.PI * k) * Math.min(170, H * 0.22) });
-    if (k === 1) { T.stage = 'fold'; T.t = 0; }
-    return;
+  if (T.stage === 'aim' && T.t > 0.18) {
+    T.stage = 'shot'; setBall('shot', { fx: ball.x, fy: ball.y, dir: T.fwd ? 1 : -1 });
   }
+  if (T.stage !== 'fold') return;                      // stepBall moves on to the fold at the goal
   const k = clamp(T.t / T.dur, 0, 1), e = ease(k);
-  const x = T.fwd ? W * (1 - e) : W * e;
-  drawFold(x);
-  const reach = 40 * scale;                            // hands touch the fold
-  if (T.fwd) { state.move = 'push'; state.dir = -1; }
-  else { state.move = 'pull'; state.dir = 1; }
-  const gx = clamp(x + reach, 30, W - 30);
-  put({ x: gx, y: H });
+  drawFold(innerWidth * (T.fwd ? 1 - e : e));
   if (k === 1) {
-    s = gx; state.dir = T.fwd ? 1 : -1; state.move = 'walk';
-    turn = null; show(T.to); nextStop = clock + 7;
-    if (wanted !== page) startTurn(wanted);
+    turn = null; show(T.to);
+    if (wanted !== page) startTurn(wanted, true);
   }
 }
 const extras = ['jump', 'dance', 'love', 'toss', 'whirl', 'balloon'];   // these happen by themselves on the walk
@@ -215,8 +208,8 @@ function stepWalk(dt) {
   if (s === null) s = innerWidth * 0.3;
   s = clamp(s, 30, innerWidth - 30);
   if (state.act && clock - actStart > length[state.act]) state.act = null;
-  const wait = near() && ball.mode !== 'away';         // close enough: stand and take the shot
-  if (resting || calm.matches || state.act || state.hover || clock < pauseUntil || wait) state.move = 'idle';
+  const wait = near();                                // close enough: stand and take the shot
+  if (turn || resting || calm.matches || state.act || state.hover || clock < pauseUntil || wait) state.move = 'idle';
   else {
     state.move = 'walk';
     s += state.dir * 74 * scale * dt;
@@ -238,7 +231,8 @@ let last = 0;
 function frame(ms) {
   const dt = Math.min(0.05, (ms - last) / 1000 || 0); last = ms;
   clock += dt;
-  turn ? stepTurn(dt) : stepWalk(dt);
+  stepWalk(dt);
+  if (turn) stepTurn(dt);
   stepBall(dt);
   state.gaze = gaze();
   hero.render(state, clock, dt, state.act ? clamp((clock - actStart) / length[state.act], 0, 1) : 0);
